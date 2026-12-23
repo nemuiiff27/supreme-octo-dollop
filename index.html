@@ -1,0 +1,2180 @@
+
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Universe - 自分だけの宇宙</title>
+
+<style>
+/* =========================================
+   1. 見た目（CSS）
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Yu Gothic", "Meiryo", sans-serif;
+  color: #f2f3ff;
+  background:
+    radial-gradient(ellipse at 50% 0%, #202b59 0%, #10152f 45%, #070b1d 100%);
+  overflow-x: hidden;
+}
+
+/* 星空の背景 */
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, white, transparent),
+    radial-gradient(1px 1px at 80px 120px, #a9caff, transparent),
+    radial-gradient(2px 2px at 150px 80px, white, transparent),
+    radial-gradient(1px 1px at 220px 190px, white, transparent),
+    radial-gradient(2px 2px at 300px 40px, #b9caff, transparent),
+    radial-gradient(1px 1px at 370px 150px, white, transparent);
+  background-size: 400px 240px;
+  animation: twinkle 5s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.4; }
+  to { opacity: 1; }
+}
+
+/* 流れ星 */
+.shooting-star {
+  position: fixed;
+  width: 100px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, white, transparent);
+  top: 15%;
+  left: -120px;
+  transform: rotate(-25deg);
+  animation: shooting 8s linear infinite;
+  pointer-events: none;
+}
+
+.shooting-star:nth-child(2) {
+  top: 40%;
+  animation-delay: 4s;
+}
+
+@keyframes shooting {
+  0% {
+    left: -120px;
+    opacity: 0;
+  }
+  10% { opacity: 1; }
+  40% { opacity: 0; }
+  100% {
+    left: 110%;
+    opacity: 0;
+  }
+}
+
+/* 全体 */
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 850px;
+  width: 94%;
+  margin: 0 auto;
+  padding: 35px 0 60px;
+}
+
+/* タイトル */
+header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.logo {
+  font-size: 38px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  color: #e6eaff;
+  text-shadow: 0 0 20px #8caaff;
+}
+
+.subtitle {
+  color: #aab7dc;
+  font-size: 13px;
+  letter-spacing: 3px;
+  margin-top: 8px;
+}
+
+.section {
+  background: rgba(21, 29, 61, 0.82);
+  border: 1px solid rgba(157, 180, 255, 0.25);
+  border-radius: 18px;
+  padding: 22px;
+  margin-bottom: 25px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(8px);
+}
+
+.section-title {
+  font-size: 19px;
+  color: #dce5ff;
+  margin: 0 0 18px;
+}
+
+.description {
+  color: #aab7d5;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* 入力欄 */
+input {
+  min-width: 0;
+  background: #101832;
+  border: 1px solid #53658e;
+  color: white;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 14px;
+}
+
+input::placeholder {
+  color: #a4aec7;
+}
+
+input:focus-visible,
+button:focus-visible {
+  outline: 3px solid #b8d2ff;
+  outline-offset: 3px;
+}
+
+/* ボタン */
+button {
+  cursor: pointer;
+  border: 1px solid #6476a4;
+  border-radius: 8px;
+  padding: 11px 15px;
+  min-height: 42px;
+  background: #26365e;
+  color: #f2f5ff;
+  font-size: 13px;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #405582;
+}
+
+.primary-button {
+  background: #536da8;
+  border-color: #809bd5;
+}
+
+.primary-button:hover {
+  background: #6986c4;
+}
+
+/* =========================================
+   宇宙の成長エリア
+========================================= */
+
+.universe-area {
+  text-align: center;
+  padding: 28px 15px;
+  min-height: 310px;
+  position: relative;
+  overflow: hidden;
+}
+
+.universe-area::before {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: rgba(86, 111, 205, 0.12);
+  filter: blur(35px);
+  left: 50%;
+  top: 30px;
+  transform: translateX(-50%);
+}
+
+.planet-display {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 175px;
+}
+
+.planet {
+  font-size: 105px;
+  display: inline-block;
+  filter: drop-shadow(0 0 20px rgba(140, 190, 255, 0.5));
+  animation: float 4s ease-in-out infinite;
+  transition: 0.5s;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-13px) rotate(5deg); }
+}
+
+.planet-name {
+  font-size: 22px;
+  font-weight: bold;
+  margin-top: 5px;
+  color: #e1eaff;
+}
+
+.planet-stage {
+  font-size: 14px;
+  color: #b5c9ff;
+  margin-top: 8px;
+}
+
+.progress-background {
+  height: 12px;
+  background: #0c142d;
+  border-radius: 20px;
+  margin: 18px auto 10px;
+  max-width: 430px;
+  overflow: hidden;
+  border: 1px solid #42527b;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #6a8cff, #b7a6ff);
+  border-radius: 20px;
+  transition: width 0.5s;
+}
+
+.progress-text {
+  color: #c1d0f6;
+  font-size: 12px;
+}
+
+/* 完成した惑星 */
+.completed-planets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.completed-planet {
+  text-align: center;
+  padding: 13px 5px;
+  background: rgba(75, 99, 160, 0.22);
+  border: 1px solid #53658e;
+  border-radius: 12px;
+}
+
+.completed-planet span {
+  display: block;
+  font-size: 35px;
+  margin-bottom: 5px;
+}
+
+.completed-planet small {
+  color: #c6d3f3;
+}
+
+/* =========================================
+   ToDo
+========================================= */
+
+.todo-input-area {
+  display: flex;
+  gap: 8px;
+}
+
+.todo-input-area input {
+  flex: 1;
+}
+
+.todo-list {
+  list-style: none;
+  padding: 0;
+  margin: 15px 0 0;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 5px;
+  border-bottom: 1px solid rgba(180, 195, 255, 0.18);
+}
+
+.todo-item input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  accent-color: #8daaff;
+  cursor: pointer;
+}
+
+.todo-text {
+  flex: 1;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+
+.completed {
+  color: #8793b1;
+  text-decoration: line-through;
+}
+
+.delete-button {
+  background: #42304c;
+  border-color: #75577f;
+  min-height: 40px;
+}
+
+.delete-button:hover {
+  background: #65446c;
+}
+
+.empty-message {
+  text-align: center;
+  color: #aebbd9;
+  font-size: 13px;
+  padding: 20px 5px;
+}
+
+.count {
+  text-align: right;
+  color: #b9c9ef;
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+/* =========================================
+   カレンダー
+========================================= */
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.calendar-month {
+  font-size: 19px;
+  font-weight: bold;
+  color: #e0e9ff;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+
+.weekday {
+  text-align: center;
+  color: #a8b9e2;
+  font-size: 12px;
+  padding: 8px 0;
+}
+
+.calendar-day {
+  min-width: 0;
+  min-height: 65px;
+  border: 1px solid rgba(140, 160, 220, 0.2);
+  background: rgba(16, 26, 56, 0.8);
+  border-radius: 8px;
+  padding: 7px 2px;
+  text-align: center;
+  font-size: 13px;
+  position: relative;
+}
+
+.calendar-day:hover {
+  background: #34466f;
+}
+
+.calendar-day.selected {
+  background: #405b91;
+  border: 2px solid #a9c6ff;
+}
+
+.calendar-day.today {
+  color: #a8d7ff;
+  border-color: #7a9ddc;
+}
+
+.calendar-day.other-month {
+  opacity: 0.35;
+}
+
+.day-indicators {
+  display: flex;
+  justify-content: center;
+  gap: 3px;
+  margin-top: 5px;
+  font-size: 10px;
+}
+
+.event-dot {
+  color: #ffcb85;
+}
+
+.task-dot {
+  color: #91c5ff;
+}
+
+.selected-date {
+  margin: 20px 0 15px;
+  color: #d7e2ff;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.calendar-forms {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.form-card {
+  background: rgba(9, 17, 42, 0.55);
+  border: 1px solid #46577f;
+  border-radius: 12px;
+  padding: 13px;
+}
+
+.form-card h3 {
+  font-size: 14px;
+  margin: 0 0 12px;
+  color: #dbe5ff;
+}
+
+.form-card input {
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.form-card button {
+  width: 100%;
+}
+
+.entry-list {
+  margin-top: 15px;
+}
+
+.entry {
+  padding: 11px;
+  margin-top: 8px;
+  border-radius: 8px;
+  background: rgba(80, 100, 150, 0.18);
+  border: 1px solid rgba(150, 170, 230, 0.15);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.entry-content {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.entry-time {
+  color: #ffcf91;
+  font-size: 12px;
+}
+
+.entry button {
+  padding: 6px 9px;
+  min-height: 36px;
+}
+
+/* =========================================
+   通知・リセット
+========================================= */
+
+.notification-area {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.notification-status {
+  font-size: 12px;
+  color: #b6c7ed;
+}
+
+.reset-button {
+  background: #4b3045;
+  border-color: #a06a88;
+}
+
+.reset-button:hover {
+  background: #70445e;
+}
+
+footer {
+  text-align: center;
+  color: #7f91bd;
+  font-size: 11px;
+  padding: 20px;
+}
+
+/* スマホ対応 */
+@media (max-width: 600px) {
+  .container {
+    width: 94%;
+    padding-top: 22px;
+  }
+
+  .logo {
+    font-size: 29px;
+  }
+
+  .section {
+    padding: 15px;
+  }
+
+  .calendar-day {
+    min-height: 55px;
+    font-size: 12px;
+  }
+
+  .calendar-forms {
+    grid-template-columns: 1fr;
+  }
+
+  .planet {
+    font-size: 85px;
+  }
+}
+
+/* 動きを控えたい人への配慮 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 星空の背景 -->
+<div class="stars"></div>
+<div class="shooting-star"></div>
+<div class="shooting-star"></div>
+
+<main class="container">
+
+  <!-- =====================================
+       ヘッダー
+  ====================================== -->
+
+  <header>
+    <div class="logo">✦ MY UNIVERSE ✦</div>
+    <div class="subtitle">CREATE YOUR OWN UNIVERSE</div>
+    <p class="description">
+      毎日の小さな達成が、あなただけの宇宙を作っていく。
+    </p>
+  </header>
+
+
+  <!-- =====================================
+       宇宙の成長
+  ====================================== -->
+
+  <section class="section universe-area">
+
+    <h2 class="section-title">🌌 あなたの宇宙</h2>
+
+    <div class="planet-display">
+      <div class="planet" id="current-planet">🌑</div>
+    </div>
+
+    <div class="planet-name" id="planet-name">
+      地球の誕生
+    </div>
+
+    <div class="planet-stage" id="planet-stage">
+      宇宙のちりが集まり始めた
+    </div>
+
+    <div class="progress-background">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <div class="progress-text" id="progress-text">
+      0 / 9 段階
+    </div>
+
+    <p class="description" id="universe-message">
+      タスクを完了して、最初の惑星を誕生させよう！
+    </p>
+
+  </section>
+
+
+  <!-- =====================================
+       完成した惑星
+  ====================================== -->
+
+  <section class="section">
+
+    <h2 class="section-title">🪐 完成した惑星たち</h2>
+
+    <p class="description">
+      一度完成した惑星は、ずっとここに残ります。
+    </p>
+
+    <div class="completed-planets" id="completed-planets">
+    </div>
+
+  </section>
+
+
+  <!-- =====================================
+       今日のToDo
+  ====================================== -->
+
+  <section class="section">
+
+    <h2 class="section-title">✨ 今日のToDo</h2>
+
+    <div class="todo-input-area">
+
+      <input
+        type="text"
+        id="todo-input"
+        placeholder="やることを入力"
+        aria-label="やることを入力"
+      >
+
+      <button class="primary-button" id="add-todo">
+        追加
+      </button>
+
+    </div>
+
+    <p class="description">
+      今日のタスクとして登録されます。
+    </p>
+
+    <ul class="todo-list" id="todo-list"></ul>
+
+    <div class="count" id="todo-count"></div>
+
+  </section>
+
+
+  <!-- =====================================
+       カレンダー
+  ====================================== -->
+
+  <section class="section">
+
+    <h2 class="section-title">📅 スケジュールカレンダー</h2>
+
+    <div class="calendar-header">
+
+      <button id="prev-month" aria-label="前の月">
+        ◀
+      </button>
+
+      <div class="calendar-month" id="calendar-month"></div>
+
+      <button id="next-month" aria-label="次の月">
+        ▶
+      </button>
+
+    </div>
+
+    <div class="calendar-grid" id="calendar-grid">
+
+      <div class="weekday">日</div>
+      <div class="weekday">月</div>
+      <div class="weekday">火</div>
+      <div class="weekday">水</div>
+      <div class="weekday">木</div>
+      <div class="weekday">金</div>
+      <div class="weekday">土</div>
+
+    </div>
+
+    <div class="selected-date" id="selected-date"></div>
+
+
+    <!-- 予定とタスクの入力欄 -->
+
+    <div class="calendar-forms">
+
+      <!-- 予定の入力 -->
+      <div class="form-card">
+
+        <h3>📌 予定を追加</h3>
+
+        <input
+          type="text"
+          id="event-input"
+          placeholder="例：友達と遊ぶ"
+          aria-label="予定の内容"
+        >
+
+        <input
+          type="time"
+          id="event-time"
+          aria-label="予定の時刻"
+        >
+
+        <button class="primary-button" id="add-event">
+          予定を登録
+        </button>
+
+      </div>
+
+
+      <!-- タスクの入力 -->
+      <div class="form-card">
+
+        <h3>📝 タスクを追加</h3>
+
+        <input
+          type="text"
+          id="calendar-task-input"
+          placeholder="例：英語の宿題"
+          aria-label="タスクの内容"
+        >
+
+        <button class="primary-button" id="add-calendar-task">
+          タスクを登録
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- 選択した日の予定 -->
+
+    <div class="entry-list">
+
+      <h3 class="section-title">📌 この日の予定</h3>
+
+      <div id="event-list">
+        <p class="empty-message">予定はありません。</p>
+      </div>
+
+    </div>
+
+
+    <!-- 選択した日のタスク -->
+
+    <div class="entry-list">
+
+      <h3 class="section-title">📝 この日のタスク</h3>
+
+      <div id="calendar-task-list">
+        <p class="empty-message">タスクはありません。</p>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================
+       通知
+  ====================================== -->
+
+  <section class="section">
+
+    <h2 class="section-title">🔔 通知設定</h2>
+
+    <div class="notification-area">
+
+      <div>
+        <div class="notification-status" id="notification-status">
+          通知を設定して予定をお知らせします。
+        </div>
+
+        <p class="description">
+          予定の時刻になるとブラウザから通知します。
+        </p>
+      </div>
+
+      <button id="notification-button" class="primary-button">
+        通知を許可する
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================
+       リセット
+  ====================================== -->
+
+  <section class="section">
+
+    <h2 class="section-title">🌠 宇宙の再スタート</h2>
+
+    <p class="description">
+      最初から新しい宇宙を作りたいときはこちら。
+      保存されているタスク・予定・完成した惑星もリセットされます。
+    </p>
+
+    <button class="reset-button" id="reset-button">
+      🔄 最初からやり直す
+    </button>
+
+  </section>
+
+
+  <footer>
+    ✦ Every small step creates a universe. ✦
+  </footer>
+
+</main>
+
+
+<script>
+/* =========================================
+   2. 動き（JavaScript）
+========================================= */
+
+
+/* -----------------------------------------
+   基本設定
+----------------------------------------- */
+
+// HTMLの部品を取得
+const todoInput = document.getElementById("todo-input");
+const todoList = document.getElementById("todo-list");
+const todoCount = document.getElementById("todo-count");
+
+const calendarGrid = document.getElementById("calendar-grid");
+
+const eventInput = document.getElementById("event-input");
+const eventTime = document.getElementById("event-time");
+
+const calendarTaskInput =
+  document.getElementById("calendar-task-input");
+
+const STORAGE_KEY = "myUniverseApp";
+
+// 今日の日付を取得
+function getToday() {
+  const now = new Date();
+
+  return (
+    now.getFullYear() + "-" +
+    String(now.getMonth() + 1).padStart(2, "0") + "-" +
+    String(now.getDate()).padStart(2, "0")
+  );
+}
+
+// 日付を文字列にする
+function makeDate(year, month, day) {
+  return (
+    year + "-" +
+    String(month + 1).padStart(2, "0") + "-" +
+    String(day).padStart(2, "0")
+  );
+}
+
+// 選択中の日付
+let selectedDate = getToday();
+
+// カレンダーの表示月
+let currentYear = new Date().getFullYear();
+let currentMonth = new Date().getMonth();
+
+
+/* -----------------------------------------
+   データ
+----------------------------------------- */
+
+// アプリのデータ
+let tasks = [];
+let events = [];
+
+// タスクを完了した累計数
+let growthPoints = 0;
+
+
+/* -----------------------------------------
+   惑星の成長データ
+----------------------------------------- */
+
+// 惑星ごとの成長段階
+const planets = [
+
+  {
+    name: "地球",
+    emoji: "🌍",
+    stages: [
+      "宇宙のちりが集まり始める",
+      "小さな岩石が集まり原始地球が誕生",
+      "衝突を繰り返し地球が高温になる",
+      "巨大衝突によって月が誕生",
+      "地球の表面が冷えて地殻ができる",
+      "水蒸気が冷え、海が形成される",
+      "大気や海洋が整い環境が変化する",
+      "氷河期を経験し、地球環境が変化する",
+      "生命が誕生し、多様な生物が広がる"
+    ]
+  },
+
+  {
+    name: "火星",
+    emoji: "🔴",
+    stages: [
+      "宇宙の岩石が集まり始める",
+      "火星の原始的な姿ができる",
+      "火山活動が活発になる",
+      "表面に大気や水が存在する時代",
+      "気候が変化し表面が乾燥する",
+      "赤い惑星・火星が完成！"
+    ]
+  },
+
+  {
+    name: "水星",
+    emoji: "🪨",
+    stages: [
+      "原始的な物質が集まる",
+      "惑星の核が形成される",
+      "表面に大きな衝突の跡が残る",
+      "内部が冷えていく",
+      "クレーターに覆われた地表ができる",
+      "小さな惑星・水星が完成！"
+    ]
+  },
+
+  {
+    name: "木星",
+    emoji: "🟠",
+    stages: [
+      "ガスやちりが集まり始める",
+      "大きな中心核が形成される",
+      "周囲のガスを集める",
+      "巨大なガス惑星へ成長する",
+      "大気に特徴的な模様ができる",
+      "巨大惑星・木星が完成！"
+    ]
+  },
+
+  {
+    name: "土星",
+    emoji: "🪐",
+    stages: [
+      "ガスとちりが集まり始める",
+      "中心部分が形成される",
+      "大量のガスを取り込む",
+      "巨大な惑星へ成長する",
+      "周囲に環を形成する",
+      "環を持つ土星が完成！"
+    ]
+  },
+
+  {
+    name: "天王星",
+    emoji: "🔵",
+    stages: [
+      "氷やガスの材料が集まる",
+      "原始的な惑星が形成される",
+      "周囲のガスを集める",
+      "内部構造が形成される",
+      "独特な自転軸を持つようになる",
+      "青い天王星が完成！"
+    ]
+  },
+
+  {
+    name: "海王星",
+    emoji: "🔵",
+    stages: [
+      "氷とガスの材料が集まる",
+      "惑星の核が形成される",
+      "ガスを集めて大きくなる",
+      "大気が形成される",
+      "青い色の惑星になる",
+      "海王星が完成！"
+    ]
+  }
+];
+
+
+/* -----------------------------------------
+   保存と読み込み
+----------------------------------------- */
+
+// データを保存する
+function saveData() {
+
+  try {
+
+    const data = {
+      tasks: tasks,
+      events: events,
+      growthPoints: growthPoints
+    };
+
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(data)
+    );
+
+  } catch (error) {
+
+    console.warn("保存できませんでした。", error);
+
+  }
+
+}
+
+
+// 保存データを読み込む
+function loadData() {
+
+  try {
+
+    const saved = localStorage.getItem(STORAGE_KEY);
+
+    if (saved) {
+
+      const data = JSON.parse(saved);
+
+      if (data && typeof data === "object") {
+
+        if (Array.isArray(data.tasks)) {
+
+          tasks = data.tasks.filter(function(task) {
+
+            return (
+              task &&
+              typeof task.id === "number" &&
+              typeof task.text === "string" &&
+              typeof task.date === "string" &&
+              typeof task.completed === "boolean"
+            );
+
+          });
+
+        }
+
+        if (Array.isArray(data.events)) {
+
+          events = data.events.filter(function(event) {
+
+            return (
+              event &&
+              typeof event.id === "number" &&
+              typeof event.title === "string" &&
+              typeof event.date === "string" &&
+              typeof event.time === "string"
+            );
+
+          });
+
+        }
+
+        if (
+          Number.isSafeInteger(data.growthPoints) &&
+          data.growthPoints >= 0
+        ) {
+
+          growthPoints = data.growthPoints;
+
+        }
+
+      }
+
+    } else {
+
+      // 以前のToDoアプリのデータを引き継ぐ
+      const oldData = localStorage.getItem("myTodos");
+
+      if (oldData) {
+
+        const oldTasks = JSON.parse(oldData);
+
+        if (Array.isArray(oldTasks)) {
+
+          tasks = oldTasks
+            .filter(function(task) {
+              return (
+                task &&
+                typeof task.text === "string" &&
+                typeof task.completed === "boolean"
+              );
+            })
+            .map(function(task, index) {
+
+              return {
+                id: Date.now() + index,
+                text: task.text,
+                completed: task.completed,
+                date: getToday()
+              };
+
+            });
+
+          // 完了済みのToDoも成長ポイントに反映
+          growthPoints = tasks.filter(function(task) {
+            return task.completed;
+          }).length;
+
+        }
+
+      }
+
+    }
+
+  } catch (error) {
+
+    console.warn("読み込みに失敗しました。", error);
+
+    tasks = [];
+    events = [];
+    growthPoints = 0;
+
+  }
+
+}
+
+
+/* -----------------------------------------
+   惑星の成長
+----------------------------------------- */
+
+function updateUniverse() {
+
+  let points = growthPoints;
+
+  let completedCount = 0;
+
+  // 完成した惑星の数を調べる
+  for (let i = 0; i < planets.length; i++) {
+
+    if (points >= planets[i].stages.length) {
+
+      points -= planets[i].stages.length;
+      completedCount++;
+
+    } else {
+
+      break;
+
+    }
+
+  }
+
+  // 完成した惑星を表示する
+  const completedArea =
+    document.getElementById("completed-planets");
+
+  completedArea.textContent = "";
+
+  for (let i = 0; i < completedCount; i++) {
+
+    const planet = planets[i];
+
+    const card = document.createElement("div");
+    card.className = "completed-planet";
+
+    const emoji = document.createElement("span");
+    emoji.textContent = planet.emoji;
+
+    const name = document.createElement("small");
+    name.textContent = planet.name + " 完成！";
+
+    card.appendChild(emoji);
+    card.appendChild(name);
+
+    completedArea.appendChild(card);
+
+  }
+
+  // すべての惑星が完成した場合
+  if (completedCount >= planets.length) {
+
+    document.getElementById("current-planet").textContent = "🌌";
+
+    document.getElementById("planet-name").textContent =
+      "あなたの宇宙が完成！";
+
+    document.getElementById("planet-stage").textContent =
+      "すべての惑星が誕生しました";
+
+    document.getElementById("progress-bar").style.width = "100%";
+
+    document.getElementById("progress-text").textContent =
+      "全惑星完成！";
+
+    document.getElementById("universe-message").textContent =
+      "おめでとう！あなただけの宇宙が完成しました！";
+
+    return;
+
+  }
+
+  // 現在育てている惑星
+  const current = planets[completedCount];
+
+  const stageIndex = Math.min(
+    points,
+    current.stages.length - 1
+  );
+
+  // 成長の進み具合
+  const progress =
+    (points / current.stages.length) * 100;
+
+  document.getElementById("current-planet").textContent =
+    current.emoji;
+
+  document.getElementById("planet-name").textContent =
+    current.name + "の成長";
+
+  document.getElementById("planet-stage").textContent =
+    current.stages[stageIndex];
+
+  document.getElementById("progress-bar").style.width =
+    progress + "%";
+
+  document.getElementById("progress-text").textContent =
+    points + " / " + current.stages.length + " 段階";
+
+  document.getElementById("universe-message").textContent =
+    "タスクを完了するたびに、宇宙が少しずつ広がります！";
+
+}
+
+
+/* -----------------------------------------
+   ToDoの表示
+----------------------------------------- */
+
+function displayTodos() {
+
+  todoList.textContent = "";
+
+  const todayTasks = tasks.filter(function(task) {
+    return task.date === getToday();
+  });
+
+  if (todayTasks.length === 0) {
+
+    const message = document.createElement("li");
+
+    message.className = "empty-message";
+
+    message.textContent =
+      "まだタスクがありません。今日の目標を追加しよう！";
+
+    todoList.appendChild(message);
+
+    todoCount.textContent = "";
+
+    return;
+
+  }
+
+  let remaining = 0;
+
+  todayTasks.forEach(function(task) {
+
+    if (!task.completed) {
+      remaining++;
+    }
+
+    const li = document.createElement("li");
+    li.className = "todo-item";
+
+    // チェックボックス
+    const checkbox = document.createElement("input");
+
+    checkbox.type = "checkbox";
+    checkbox.checked = task.completed;
+
+    checkbox.setAttribute(
+      "aria-label",
+      task.text + "を完了にする"
+    );
+
+    checkbox.addEventListener("change", function() {
+
+      // 未完了から完了にしたときだけ成長ポイントを増やす
+      if (!task.completed && checkbox.checked) {
+
+        growthPoints++;
+
+      }
+
+      task.completed = checkbox.checked;
+
+      saveData();
+      displayTodos();
+      displayCalendarTasks();
+      updateCalendar();
+      updateUniverse();
+
+    });
+
+
+    // タスクの文字
+    const text = document.createElement("span");
+
+    text.className = "todo-text";
+    text.textContent = task.text;
+
+    if (task.completed) {
+      text.classList.add("completed");
+    }
+
+
+    // 削除ボタン
+    const deleteButton = document.createElement("button");
+
+    deleteButton.textContent = "削除";
+    deleteButton.className = "delete-button";
+
+    deleteButton.addEventListener("click", function() {
+
+      tasks = tasks.filter(function(item) {
+        return item.id !== task.id;
+      });
+
+      saveData();
+      displayTodos();
+      displayCalendarTasks();
+      updateCalendar();
+
+    });
+
+
+    li.appendChild(checkbox);
+    li.appendChild(text);
+    li.appendChild(deleteButton);
+
+    todoList.appendChild(li);
+
+  });
+
+  todoCount.textContent =
+    "残り " + remaining + " 件（全部で " +
+    todayTasks.length + " 件）";
+
+}
+
+
+// 今日のタスクを追加
+function addTodo() {
+
+  const text = todoInput.value.trim();
+
+  if (text === "") {
+
+    todoInput.focus();
+    return;
+
+  }
+
+  tasks.push({
+
+    id: Date.now(),
+    text: text,
+    completed: false,
+    date: getToday()
+
+  });
+
+  todoInput.value = "";
+
+  saveData();
+
+  displayTodos();
+  updateCalendar();
+
+  todoInput.focus();
+
+}
+
+document.getElementById("add-todo")
+  .addEventListener("click", addTodo);
+
+todoInput.addEventListener("keydown", function(event) {
+
+  if (event.key === "Enter") {
+    addTodo();
+  }
+
+});
+
+
+/* -----------------------------------------
+   カレンダーの表示
+----------------------------------------- */
+
+function updateCalendar() {
+
+  // 曜日の見出しを残して日付部分だけ更新
+  const weekdays = [
+    "日", "月", "火", "水", "木", "金", "土"
+  ];
+
+  calendarGrid.textContent = "";
+
+  weekdays.forEach(function(day) {
+
+    const div = document.createElement("div");
+
+    div.className = "weekday";
+    div.textContent = day;
+
+    calendarGrid.appendChild(div);
+
+  });
+
+  document.getElementById("calendar-month").textContent =
+    currentYear + "年 " + (currentMonth + 1) + "月";
+
+  const firstDay = new Date(
+    currentYear,
+    currentMonth,
+    1
+  ).getDay();
+
+  const lastDate = new Date(
+    currentYear,
+    currentMonth + 1,
+    0
+  ).getDate();
+
+  const today = getToday();
+
+  // 前月の日付
+  const previousLastDate = new Date(
+    currentYear,
+    currentMonth,
+    0
+  ).getDate();
+
+  // 6週間分のカレンダーを作る
+  for (let i = 0; i < 42; i++) {
+
+    let dateNumber;
+    let dateString;
+    let otherMonth = false;
+
+    if (i < firstDay) {
+
+      dateNumber = previousLastDate - firstDay + i + 1;
+
+      const prevMonth = currentMonth === 0 ? 11 : currentMonth - 1;
+      const prevYear = currentMonth === 0
+        ? currentYear - 1
+        : currentYear;
+
+      dateString = makeDate(prevYear, prevMonth, dateNumber);
+
+      otherMonth = true;
+
+    } else if (i >= firstDay + lastDate) {
+
+      dateNumber = i - firstDay - lastDate + 1;
+
+      const nextMonth = currentMonth === 11 ? 0 : currentMonth + 1;
+      const nextYear = currentMonth === 11
+        ? currentYear + 1
+        : currentYear;
+
+      dateString = makeDate(nextYear, nextMonth, dateNumber);
+
+      otherMonth = true;
+
+    } else {
+
+      dateNumber = i - firstDay + 1;
+
+      dateString = makeDate(
+        currentYear,
+        currentMonth,
+        dateNumber
+      );
+
+    }
+
+    const day = document.createElement("button");
+
+    day.className = "calendar-day";
+    day.textContent = dateNumber;
+
+    if (otherMonth) {
+      day.classList.add("other-month");
+    }
+
+    if (dateString === today) {
+      day.classList.add("today");
+    }
+
+    if (dateString === selectedDate) {
+      day.classList.add("selected");
+    }
+
+    // その日の予定とタスクの数
+    const dayEvents = events.filter(function(event) {
+      return event.date === dateString;
+    });
+
+    const dayTasks = tasks.filter(function(task) {
+      return task.date === dateString;
+    });
+
+    // 予定とタスクのマーク
+    const indicators = document.createElement("div");
+
+    indicators.className = "day-indicators";
+
+    if (dayEvents.length > 0) {
+
+      const eventMark = document.createElement("span");
+
+      eventMark.className = "event-dot";
+      eventMark.textContent = "●";
+
+      indicators.appendChild(eventMark);
+
+    }
+
+    if (dayTasks.length > 0) {
+
+      const taskMark = document.createElement("span");
+
+      taskMark.className = "task-dot";
+      taskMark.textContent = "●";
+
+      indicators.appendChild(taskMark);
+
+    }
+
+    day.appendChild(indicators);
+
+    day.setAttribute(
+      "aria-label",
+      dateString +
+      "、予定" + dayEvents.length +
+      "件、タスク" + dayTasks.length + "件"
+    );
+
+    day.addEventListener("click", function() {
+
+      selectedDate = dateString;
+
+      const selected = new Date(
+        dateString + "T12:00:00"
+      );
+
+      currentYear = selected.getFullYear();
+      currentMonth = selected.getMonth();
+
+      updateCalendar();
+      displayEvents();
+      displayCalendarTasks();
+
+    });
+
+    calendarGrid.appendChild(day);
+
+  }
+
+  displaySelectedDate();
+
+}
+
+
+// 選択中の日付
+function displaySelectedDate() {
+
+  document.getElementById("selected-date").textContent =
+    "📅 " + selectedDate;
+
+}
+
+
+// 前月
+document.getElementById("prev-month")
+  .addEventListener("click", function() {
+
+    currentMonth--;
+
+    if (currentMonth < 0) {
+
+      currentMonth = 11;
+      currentYear--;
+
+    }
+
+    updateCalendar();
+
+  });
+
+
+// 次月
+document.getElementById("next-month")
+  .addEventListener("click", function() {
+
+    currentMonth++;
+
+    if (currentMonth > 11) {
+
+      currentMonth = 0;
+      currentYear++;
+
+    }
+
+    updateCalendar();
+
+  });
+
+
+/* -----------------------------------------
+   カレンダーの予定
+----------------------------------------- */
+
+function addEvent() {
+
+  const title = eventInput.value.trim();
+  const time = eventTime.value;
+
+  if (title === "") {
+
+    eventInput.focus();
+    return;
+
+  }
+
+  if (time === "") {
+
+    alert("予定の時刻を入力してください。");
+    eventTime.focus();
+    return;
+
+  }
+
+  events.push({
+
+    id: Date.now(),
+    title: title,
+    time: time,
+    date: selectedDate
+
+  });
+
+  eventInput.value = "";
+  eventTime.value = "";
+
+  saveData();
+
+  displayEvents();
+  updateCalendar();
+
+  scheduleNotifications();
+
+}
+
+document.getElementById("add-event")
+  .addEventListener("click", addEvent);
+
+
+function displayEvents() {
+
+  const eventList = document.getElementById("event-list");
+
+  eventList.textContent = "";
+
+  const selectedEvents = events.filter(function(event) {
+    return event.date === selectedDate;
+  });
+
+  if (selectedEvents.length === 0) {
+
+    const message = document.createElement("p");
+
+    message.className = "empty-message";
+    message.textContent = "予定はありません。";
+
+    eventList.appendChild(message);
+
+    return;
+
+  }
+
+  selectedEvents.sort(function(a, b) {
+    return a.time.localeCompare(b.time);
+  });
+
+  selectedEvents.forEach(function(event) {
+
+    const row = document.createElement("div");
+
+    row.className = "entry";
+
+    const time = document.createElement("span");
+
+    time.className = "entry-time";
+    time.textContent = event.time;
+
+    const content = document.createElement("span");
+
+    content.className = "entry-content";
+    content.textContent = event.title;
+
+    const deleteButton = document.createElement("button");
+
+    deleteButton.textContent = "削除";
+    deleteButton.className = "delete-button";
+
+    deleteButton.addEventListener("click", function() {
+
+      events = events.filter(function(item) {
+        return item.id !== event.id;
+      });
+
+      saveData();
+
+      displayEvents();
+      updateCalendar();
+      scheduleNotifications();
+
+    });
+
+    row.appendChild(time);
+    row.appendChild(content);
+    row.appendChild(deleteButton);
+
+    eventList.appendChild(row);
+
+  });
+
+}
+
+
+/* -----------------------------------------
+   カレンダーのタスク
+----------------------------------------- */
+
+function addCalendarTask() {
+
+  const text = calendarTaskInput.value.trim();
+
+  if (text === "") {
+
+    calendarTaskInput.focus();
+    return;
+
+  }
+
+  tasks.push({
+
+    id: Date.now(),
+    text: text,
+    completed: false,
+    date: selectedDate
+
+  });
+
+  calendarTaskInput.value = "";
+
+  saveData();
+
+  displayCalendarTasks();
+  displayTodos();
+  updateCalendar();
+
+}
+
+document.getElementById("add-calendar-task")
+  .addEventListener("click", addCalendarTask);
+
+
+function displayCalendarTasks() {
+
+  const taskList =
+    document.getElementById("calendar-task-list");
+
+  taskList.textContent = "";
+
+  const selectedTasks = tasks.filter(function(task) {
+    return task.date === selectedDate;
+  });
+
+  if (selectedTasks.length === 0) {
+
+    const message = document.createElement("p");
+
+    message.className = "empty-message";
+    message.textContent = "タスクはありません。";
+
+    taskList.appendChild(message);
+
+    return;
+
+  }
+
+  selectedTasks.forEach(function(task) {
+
+    const row = document.createElement("div");
+
+    row.className = "entry";
+
+    const checkbox = document.createElement("input");
+
+    checkbox.type = "checkbox";
+    checkbox.checked = task.completed;
+
+    checkbox.setAttribute(
+      "aria-label",
+      task.text + "を完了にする"
+    );
+
+    checkbox.addEventListener("change", function() {
+
+      if (!task.completed && checkbox.checked) {
+        growthPoints++;
+      }
+
+      task.completed = checkbox.checked;
+
+      saveData();
+
+      displayCalendarTasks();
+      displayTodos();
+
+      updateCalendar();
+      updateUniverse();
+
+    });
+
+    const text = document.createElement("span");
+
+    text.className = "entry-content";
+    text.textContent = task.text;
+
+    if (task.completed) {
+      text.classList.add("completed");
+    }
+
+    const deleteButton = document.createElement("button");
+
+    deleteButton.textContent = "削除";
+    deleteButton.className = "delete-button";
+
+    deleteButton.addEventListener("click", function() {
+
+      tasks = tasks.filter(function(item) {
+        return item.id !== task.id;
+      });
+
+      saveData();
+
+      displayCalendarTasks();
+      displayTodos();
+      updateCalendar();
+
+    });
+
+    row.appendChild(checkbox);
+    row.appendChild(text);
+    row.appendChild(deleteButton);
+
+    taskList.appendChild(row);
+
+  });
+
+}
+
+
+/* -----------------------------------------
+   通知機能
+----------------------------------------- */
+
+// 通知のタイマーを管理する
+let notificationTimers = [];
+
+
+// タイマーを一度すべて解除する
+function clearNotificationTimers() {
+
+  notificationTimers.forEach(function(timer) {
+
+    clearTimeout(timer);
+
+  });
+
+  notificationTimers = [];
+
+}
+
+
+// 通知の状態を表示する
+function updateNotificationStatus() {
+
+  const status =
+    document.getElementById("notification-status");
+
+  const button =
+    document.getElementById("notification-button");
+
+  if (!("Notification" in window)) {
+
+    status.textContent =
+      "このブラウザは通知に対応していません。";
+
+    button.disabled = true;
+
+    return;
+
+  }
+
+  if (Notification.permission === "granted") {
+
+    status.textContent =
+      "通知が許可されています。予定をお知らせします。";
+
+    button.textContent = "通知は許可済み";
+
+  } else if (Notification.permission === "denied") {
+
+    status.textContent =
+      "通知がブロックされています。ブラウザの設定を確認してください。";
+
+    button.textContent = "通知の設定を確認";
+
+  } else {
+
+    status.textContent =
+      "通知を許可すると予定の時刻にお知らせします。";
+
+    button.textContent = "通知を許可する";
+
+  }
+
+}
+
+
+// 通知の許可をお願いする
+document.getElementById("notification-button")
+  .addEventListener("click", async function() {
+
+    if (!("Notification" in window)) {
+
+      alert("このブラウザは通知に対応していません。");
+
+      return;
+
+    }
+
+    if (Notification.permission === "denied") {
+
+      alert(
+        "ブラウザのサイト設定から通知を許可してください。"
+      );
+
+      return;
+
+    }
+
+    try {
+
+      const permission = await Notification.requestPermission();
+
+      updateNotificationStatus();
+
+      if (permission === "granted") {
+
+        alert("通知が許可されました！");
+
+        scheduleNotifications();
+
+      }
+
+    } catch (error) {
+
+      console.warn("通知の設定に失敗しました。", error);
+
+    }
+
+  });
+
+
+// 予定の通知を設定する
+function scheduleNotifications() {
+
+  clearNotificationTimers();
+
+  if (
+    !("Notification" in window) ||
+    Notification.permission !== "granted"
+  ) {
+
+    return;
+
+  }
+
+  const now = Date.now();
+
+  events.forEach(function(event) {
+
+    const eventDate = new Date(
+      event.date + "T" + event.time + ":00"
+    ).getTime();
+
+    const delay = eventDate - now;
+
+    // 過去の予定やタイマーの上限を超える予定は設定しない
+    if (
+      delay <= 0 ||
+      delay > 2147480000
+    ) {
+
+      return;
+
+    }
+
+    const timer = setTimeout(function() {
+
+      try {
+
+        new Notification("🌌 My Universe", {
+
+          body:
+            "予定の時間です！\n" +
+            event.title,
+
+          icon: ""
+
+        });
+
+      } catch (error) {
+
+        console.warn("通知を送信できませんでした。", error);
+
+      }
+
+    }, delay);
+
+    notificationTimers.push(timer);
+
+  });
+
+}
+
+
+/* -----------------------------------------
+   最初からやり直す
+----------------------------------------- */
+
+document.getElementById("reset-button")
+  .addEventListener("click", function() {
+
+    const answer = confirm(
+      "本当に最初からやり直しますか？\n\n" +
+      "登録したタスク、予定、成長した惑星がすべて消えます。"
+    );
+
+    if (!answer) {
+      return;
+    }
+
+    tasks = [];
+    events = [];
+    growthPoints = 0;
+
+    clearNotificationTimers();
+
+    try {
+
+      localStorage.removeItem(STORAGE_KEY);
+
+      // 以前のToDoデータも削除
+      localStorage.removeItem("myTodos");
+
+    } catch (error) {
+
+      console.warn("保存データを削除できませんでした。", error);
+
+    }
+
+    selectedDate = getToday();
+
+    const today = new Date();
+
+    currentYear = today.getFullYear();
+    currentMonth = today.getMonth();
+
+    todoInput.value = "";
+    eventInput.value = "";
+    eventTime.value = "";
+    calendarTaskInput.value = "";
+
+    displayTodos();
+    updateCalendar();
+    displayEvents();
+    displayCalendarTasks();
+    updateUniverse();
+
+    alert("新しい宇宙の誕生です！🌌");
+
+  });
+
+
+/* -----------------------------------------
+   アプリの起動
+----------------------------------------- */
+
+// 保存されたデータを読み込む
+loadData();
+
+// 各画面を表示する
+displayTodos();
+
+updateCalendar();
+
+displayEvents();
+
+displayCalendarTasks();
+
+updateUniverse();
+
+// 通知の状態を確認する
+updateNotificationStatus();
+
+// 通知を設定する
+scheduleNotifications();
+
+// 入力欄にカーソルを置く
+todoInput.focus();
+
+</script>
+
+</body>
+</html>
